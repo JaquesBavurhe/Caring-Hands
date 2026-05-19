@@ -1,0 +1,377 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Signup - Caring Hands
+  link(href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css')
+  style.
+    :root {
+    --primary: #222222;
+    --accent: #ff9a00;
+    --light: #ffffff;
+    }
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    body {
+    background: #f4f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    }
+    /* Container */
+    .container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    /* Left - Form Section */
+    .form-section {
+    flex: 1;
+    padding: 40px;
+    }
+    header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+    header .logo {
+    /* width: 30px;
+    height: 30px; */
+    /* background: linear-gradient(135deg, #3b82f6, #2563eb); */
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    color : var(--accent);
+    }
+    header nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #999;
+    }
+    header nav a.active {
+    color: var(--primary);
+    font-weight: 600;
+    }
+    .subtitle {
+    margin-top: 40px;
+    color: #888;
+    font-size: 14px;
+    }
+    .title {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0;
+    }
+    .switch {
+    margin-bottom: 20px;
+    font-size: 14px;
+    }
+    .switch a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+    }
+    .input-group {
+    margin-bottom: 20px;
+    }
+    .input-group label {
+    font-size: 14px;
+    color: #444;
+    }
+    .input-group input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    }
+    .input-group input:focus {
+    border-color: var(--primary);
+    outline: none;
+    }
+    .error {
+    color: red;
+    font-size: 12px;
+    }
+    /* Button */
+    .btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: var(--light);
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    }
+    .btn:hover {
+    background: var(--primary);
+    }
+    /* Right - Image Section */
+    .image-section {
+    flex: 1;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./assets/images/refugee.jpg') no-repeat center center/cover;
+    position: relative;
+    }
+    .image-section .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    }
+    .form-step {
+    display: none;
+    }
+    .form-step.active {
+    display: block;
+    }
+    .step-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 15px;
+    /* ⬅ Adds space between buttons */
+    }
+    .step-nav .btn {
+    flex: 1;
+    /* Make both buttons equal width */
+    text-align: center;
+    }
+    .btn i {
+    margin: 0 6px;
+    font-size: 14px;
+    }
+    select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    }
+.container
+  // Left Section
+  .form-section
+    header
+      .logo Caring Hands
+      nav
+        a(href='/') Home
+        a.active(href='/signup') Sign Up
+    main
+      p.subtitle START FOR FREE
+      h2.title Create new account.
+      // Multi-Step Signup Form
+      form#signupForm(action='/signup' method='POST')
+        // Step 1
+        .form-step.active
+          .input-group
+            label(for='fullName') Full Name
+            input#fullName(type='text' name='name' required='')
+            span#nameError.error
+          .input-group
+            label(for='email') Email
+            input#email(type='email' name='email' required='')
+            span#emailError.error
+          button.btn.next-step(type='button')
+            | Next 
+            i.fa.fa-arrow-right
+        // Step 2
+        .form-step
+          .input-group
+            label(for='phone') Phone Number
+            input#phone(type='tel' name='phone' required='')
+            span#phoneError.error
+          .input-group
+            label(for='idNumber') ID Number
+            input#idNumber(type='text' name='idNo' required='')
+            span#idError.error
+          .step-nav
+            button.btn.back-step(type='button')
+              i.fa.fa-arrow-left
+              |  Back
+            button.btn.next-step(type='button')
+              | Next 
+              i.fa.fa-arrow-right
+        // Step 3
+        .form-step
+          .input-group
+            label(for='role') Role
+            select#role(name='role' required='')
+              option(value='') -- Select Role --
+              option(value='donor') Donor
+              option(value='recipient') Recipient
+            span#roleError.error
+          .input-group
+            label(for='location') Location
+            input#location(type='text' name='location' required='')
+            span#locationError.error
+          .step-nav
+            button.btn.back-step(type='button')
+              i.fa.fa-arrow-left
+              |  Back
+            button.btn.next-step(type='button')
+              | Next 
+              i.fa.fa-arrow-right
+        // Step 4
+        .form-step
+          .input-group
+            label(for='password') Password
+            input#password(type='password' name='password' required='')
+            span#passwordError.error
+          .input-group
+            label(for='confirmPassword') Confirm Password
+            input#confirmPassword(type='password' name='confirmPassword' required='')
+            span#confirmPasswordError.error
+          .step-nav
+            button.btn.back-step(type='button') Back
+            button.btn(type='submit') Create Account
+      br
+      p.switch
+        | Already a member? 
+        a(href='/login') Log in
+  // Right Section
+  .image-section
+    .overlay
+        img(src="./assets/images/logo.png", alt="logo", srcset="" style="width: 150px; height: auto; position: absolute; top: 170px; left: 150px;")
+script.
+  //
+
+  const steps = document.querySelectorAll(".form-step");
+  const nextBtns = document.querySelectorAll(".next-step");
+  const backBtns = document.querySelectorAll(".back-step");
+  let currentStep = 0;
+  function showStep(step) {
+  steps.forEach((s, i) => {
+  s.classList.toggle("active", i === step);
+  });
+  }
+  nextBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+  if (validateStep(currentStep)) {
+  currentStep++;
+  showStep(currentStep);
+  }
+  });
+  });
+  backBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+  currentStep--;
+  showStep(currentStep);
+  });
+  });
+  function validateStep(step) {
+  let valid = true;
+  if (step === 0) {
+  const name = document.getElementById("fullName");
+  const email = document.getElementById("email");
+  document.getElementById("nameError").textContent = name.value ? "" : "Full name is required.";
+  document.getElementById("emailError").textContent = email.value.includes("@") ? "" : "Enter a valid email.";
+  valid = name.value && email.value.includes("@");
+  }
+  if (step === 1) {
+  const phone = document.getElementById("phone");
+  const id = document.getElementById("idNumber");
+  document.getElementById("phoneError").textContent = phone.value ? "" : "Phone is required.";
+  document.getElementById("idError").textContent = id.value ? "" : "ID number is required.";
+  valid = phone.value && id.value;
+  }
+  if (step === 2) {
+  const role = document.getElementById("role");
+  const location = document.getElementById("location");
+  document.getElementById("roleError").textContent = role.value ? "" : "Select a role.";
+  document.getElementById("locationError").textContent = location.value ? "" : "Location is required.";
+  valid = role.value && location.value;
+  }
+  if (step === 3) {
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirmPassword");
+  document.getElementById("passwordError").textContent = password.value.length >= 6 ? "" : "At least 6 characters.";
+  document.getElementById("confirmPasswordError").textContent = confirmPassword.value === password.value ? "" : "Passwords do not match.";
+  valid = password.value.length >= 6 && confirmPassword.value === password.value;
+  }
+  return valid;
+  }
+  document.getElementById("signupForm").addEventListener("submit", function (e) {
+  if (!validateStep(3)) {
+  e.preventDefault();
+  }
+  });
+  showStep(currentStep);
+
+  //form validation
+  document.getElementById("signupForm").addEventListener("submit", function (e) {
+    let valid = true;
+
+    // Get fields
+    const fullName = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const idNumber = document.getElementById("idNumber");
+    const role = document.getElementById("role");
+    const location = document.getElementById("location");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    // Reset error messages
+    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+    // Basic checks
+    if (!fullName.value.trim()) {
+      document.getElementById("nameError").textContent = "Full name is required.";
+      valid = false;
+    }
+
+    if (!email.value.includes("@")) {
+      document.getElementById("emailError").textContent = "Enter a valid email.";
+      valid = false;
+    }
+
+    if (!phone.value.trim()) {
+      document.getElementById("phoneError").textContent = "Phone number is required.";
+      valid = false;
+    }
+
+    if (!idNumber.value.trim()) {
+      document.getElementById("idError").textContent = "ID number is required.";
+      valid = false;
+    }
+
+    if (!role.value) {
+      document.getElementById("roleError").textContent = "Please select a role.";
+      valid = false;
+    }
+
+    if (!location.value.trim()) {
+      document.getElementById("locationError").textContent = "Location is required.";
+      valid = false;
+    }
+
+    if (password.value.length < 6) {
+      document.getElementById("passwordError").textContent = "At least 6 characters.";
+      valid = false;
+    }
+
+    if (confirmPassword.value !== password.value) {
+      document.getElementById("confirmPasswordError").textContent = "Passwords do not match.";
+      valid = false;
+    }
+
+    // Stop form submission if invalid
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+
+

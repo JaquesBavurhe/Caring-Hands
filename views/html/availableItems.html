@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recipient Dashboard | ShareSphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+    :root {
+        --primary: #222222;
+        --accent: #ff9a00;
+        --light: #ffffff;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        background: #f9f9f9;
+        color: var(--primary);
+    }
+
+    header {
+        background: var(--primary);
+        color: var(--light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+    }
+
+    header .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.3rem;
+    }
+
+    header nav a {
+        color: var(--light);
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    main {
+        padding: 2rem;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    h2,
+    h3 {
+        color: var(--primary);
+    }
+
+    h3 i {
+        margin-right: 0.5rem;
+        color: var(--accent);
+    }
+
+    section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: var(--light);
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+        gap: 0.5rem;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 0.6rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        background: var(--accent);
+        border: none;
+        color: var(--light);
+        padding: 0.7rem 1.2rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: background 0.2s ease;
+    }
+
+    button:hover {
+        background: #e68900;
+    }
+
+    .items-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 1rem;
+    }
+
+    .item-card {
+        background: #fafafa;
+        padding: 1rem;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .item-info strong {
+        font-size: 1.1rem;
+    }
+
+    .status {
+        font-size: 0.9rem;
+        color: gray;
+        margin-left: 0.5rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: gray;
+        font-style: italic;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--accent);
+    }
+
+    .item-card {
+        background: #fafafa;
+        padding: 1rem;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        /* stack content vertically */
+        gap: 0.6rem;
+        /* spacing between sections */
+    }
+
+    .item-card h4 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--primary);
+    }
+
+    .item-card p {
+        margin: 0.2rem 0;
+        color: #444;
+        font-size: 0.95rem;
+    }
+
+    .badge {
+        background: var(--accent);
+        color: var(--light);
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 20px;
+        display: inline-block;
+        width: fit-content;
+    }
+
+    .status-tag {
+        background: #ddd;
+        color: #333;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 20px;
+        display: inline-block;
+        width: fit-content;
+    }
+
+    .item-card form {
+        margin-top: 0.5rem;
+    }
+
+    .item-card button {
+        width: 100%;
+        /* full width claim button */
+        justify-content: center;
+    }
+</style>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h1>ShareSphere</h1>
+        </div>
+        <nav>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Welcome -->
+        <section class="welcome">
+            <h2>Recipient Dashboard</h2>
+            <p>Welcome, <span class="username">John Doe</span> 👋</p>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters">
+            <h3><i class="fas fa-search accent"></i> Browse Items</h3>
+            <form action="/recipient/dashboard" method="GET">
+                <div class="form-group">
+                    <label for="category"><i class="fas fa-list"></i> Category</label>
+                    <select id="category" name="category">
+                        <option value="">All</option>
+                        <option value="food">🍎 Food</option>
+                        <option value="clothes">👕 Clothes</option>
+                        <option value="shoes">👟 Shoes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <input id="location" type="text" name="location" placeholder="e.g. Kampala">
+                </div>
+
+                <button type="submit"><i class="fas fa-filter"></i> Filter</button>
+            </form>
+        </section>
+
+        <!-- Items List -->
+        <section class="items-section">
+            <h3><i class="fas fa-box-open accent"></i> Available Items</h3>
+            <ul class="items-list">
+
+                <!-- Example Item (available) -->
+                <li class="item-card">
+                    <h4>Winter Jacket</h4>
+                    <p>Warm and comfortable, perfect for cold weather.</p>
+                    <p><i class="fas fa-tags"></i> Category: Clothes |
+                        <i class="fas fa-check-circle"></i> Condition: Gently Used
+                    </p>
+                    <p><i class="fas fa-map-marker-alt"></i> Location: Kampala</p>
+                    <span class="badge">🌟 Priority Item</span>
+                    <form action="/recipient/items/123/claim" method="POST">
+                        <button type="submit"><i class="fas fa-hand-paper"></i> Claim Item</button>
+                    </form>
+                </li>
+
+                <!-- Example Item (claimed/unavailable) -->
+                <li class="item-card">
+                    <h4>Rice Bag</h4>
+                    <p>25kg bag of rice for household needs.</p>
+                    <p><i class="fas fa-tags"></i> Category: Food |
+                        <i class="fas fa-check-circle"></i> Condition: New
+                    </p>
+                    <p><i class="fas fa-calendar-day"></i> Expiry: 12 Dec 2025</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Location: Jinja</p>
+                    <span class="status-tag">Claimed</span>
+                </li>
+
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>

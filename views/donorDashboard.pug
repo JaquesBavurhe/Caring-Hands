@@ -1,0 +1,291 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  title Donor Dashboard | ShareSphere
+  link(rel='stylesheet' href='/css/dashboard.css')
+  // Font Awesome for icons
+  link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css')
+style.
+  :root {
+  --primary: #222222;
+  --accent: #ff9a00;
+  --light: #ffffff;
+  }
+  body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background-color: #f4f7fa;
+  color: var(--primary);
+  }
+  header {
+  background: var(--primary);
+  color: var(--light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  }
+  header .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  }
+  header nav a {
+  color: var(--light);
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  }
+  main {
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+  }
+  h2, h3 {
+  color: var(--accent);
+  }
+  h3 i {
+  margin-right: 0.5rem;
+  color: var(--accent);
+  }
+  section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--light);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .form-group {
+  margin-bottom: 1rem;
+  }
+  label {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  gap: 0.5rem;
+  }
+  input, textarea, select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  }
+  button {
+  background: var(--accent);
+  border: none;
+  color: var(--light);
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.2s ease;
+  }
+  button:hover {
+  background: #e68900;
+  }
+
+  .section-title {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  }
+
+  .items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  }
+
+  .item-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  }
+  .item-thumb {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  }
+
+  .item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .item-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .item-status {
+    font-size: 0.9rem;
+    color: var(--primary);
+  }
+
+  .item-action {
+    margin-left: auto;
+  }
+
+  .btn-mark {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  }
+
+  .btn-mark:hover {
+    background: var(--primary);
+  }
+
+  .claimed {
+    font-size: 0.9rem;
+    color: #777 ;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+  }
+
+  .empty-state {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+  }
+  .empty-state i {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  }
+header
+  .logo
+    img(src="./assets/images/logo.png", alt="Caring Hands Logo", srcset="" width="50" height="50")
+    h3 Caring Hands
+  nav
+    a(href='/logout')
+      i.fas.fa-sign-out-alt
+      |  Logout
+main
+  // Welcome Section
+  section.welcome
+    h2 #{user.name} Donor Dashboard
+    p
+      | Hello, 
+      span.h2 #{user.name}!
+      |  &#x1F44B;
+  // Post Item Form
+  section.post-form
+    h3
+      i.fas.fa-plus-circle.accent
+      |  Post New Item
+    form(action='/items' method='POST' enctype='multipart/form-data')
+      .form-group
+        label(for='title')
+          i.fas.fa-tag
+          |  Item Title
+        input#title(type='text' name='title' required='')
+      .form-group
+        label(for='description')
+          i.fas.fa-align-left
+          |  Description
+        textarea#description(name='description' required='')
+      .form-group
+        label(for='category')
+          i.fas.fa-list
+          |  Category
+        select#category(name='category' required='')
+          option(value='food') &#x1F34E; Food
+          option(value='clothes') &#x1F455; Clothes
+          option(value='shoes') &#x1F45F; Shoes
+      .form-group
+        label(for='condition')
+          i.fas.fa-check-circle
+          |  Condition
+        select#condition(name='condition' required='')
+          option(value='new') &#x2728; New
+          option(value='gently used') &#x1F44D; Gently Used
+          option(value='needs repair') &#x1F6E0;&#xFE0F; Needs Repair
+      .form-group
+        label(for='expiryDate')
+          i.fas.fa-calendar-day
+          |  Expiry Date (for food)
+        input#expiryDate(type='date' name='expiryDate')
+      .form-group
+        label(for='location')
+          i.fas.fa-map-marker-alt
+          |  Location
+        input#location(type='text' name='location' required='')
+      .form-group
+        label(for='image')
+          i.fas.fa-image
+          |  Upload Image
+        input#image(type='file' name='image')
+      button(type='submit')
+        i.fas.fa-paper-plane
+        |  Post Item
+  // My Items Section
+  h3.section-title
+  i.fas.fa-box-open.accent
+  |  My Posted Items
+
+  ul.items-list
+    if items.length
+      each item in items
+        li.item-card
+          .item-info
+            if item.image
+              img.item-thumb(src=item.image, alt=item.title)
+            .item-text
+              strong.item-title #{item.title}
+              span.item-status (#{item.status})
+          if item.status === "available"
+            form.item-action(action=`/items/${item._id}/status` method='POST')
+              input(type='hidden' name='status' value='taken')
+              button.btn-mark(type='submit')
+                i.fas.fa-check
+                |  Mark as Taken
+          else if item.status === "claimed"
+            if item.claimedBy && item.claimedBy.name
+              span.claimed → Claimed by #{item.claimedBy.name}
+            else
+              span.claimed → Claimed by someone
+    else
+      li.empty-state
+        i.fas.fa-box
+        |  You haven’t posted any items yet.
+
+    

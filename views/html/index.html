@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caring Hands - Community Sharing</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #004924;
+            --accent: #99CC33;
+            --light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdfdfd;
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        body h2{
+            color: var(--primary);
+        }
+
+        /* Navbar */
+        /* Navbar - transparent */
+        .navbar {
+            background: transparent !important;
+            backdrop-filter: none;
+            padding: 1rem 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+
+            z-index: 10;
+        }
+
+        .navbar .nav-link {
+            color: #dbdbdb !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        nav .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .logo img {
+            height: 60px;
+        }
+
+        nav .logo span {
+            font-weight: 700;
+            font-size: 20px;
+            color: #ffff !important;
+        }
+
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            background: linear-gradient(rgba(0, 73, 36, 0.7), rgba(0, 73, 36, 0.7)),
+                url("./assets/images/refugee.jpg") center/cover no-repeat;
+            position: relative;
+            padding: 6rem 1rem 2rem;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--light);
+          
+        }
+
+        .hero-section h1 span {
+            color: var(--accent)
+        
+        }
+
+        
+
+        .hero-section p {
+            color: #f1f1f1;
+            font-size: 1.25rem;
+            margin-top: 1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-section .btn-primary {
+            margin-top: 2rem;
+            background: var(--accent);
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: transform 0.3s;
+        }
+
+        .hero-section .btn-primary:hover {
+            transform: scale(1.05);
+            background: #93ce1e;
+            color: var(--light);
+        }
+
+        .hero-text {
+            text-align: center;
+            color: var(--light);
+            padding: 2rem 0;
+        }
+
+        .scroll-down {
+            margin-top: 1rem;
+            font-size: 2rem;
+            color: var(--accent);
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* Categories */
+        .category-card {
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .category-card img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            color: var(--primary);
+            margin-top: 1rem;
+        }
+
+        /* Steps Timeline */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .step-card {
+            background: var(--light);
+            border-radius: 15px;
+            text-align: center;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s;
+            width: 22%;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 60%, #00361b 100%);
+            padding: 3rem 0;
+            color: var(--light);
+        }
+
+        .footer h5 {
+            color: var(--accent);
+        }
+
+        .footer a:hover {
+            color: var(--accent) !important;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: rotate(360deg);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <div class="logo">
+                <img src="./assets/images/logo.png" alt="Caring Hands logo">
+                <span>Caring Hands</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navmenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="#steps" class="nav-link">How it Works</a></li>
+                    <li class="nav-item"><a href="/login" class="nav-link">Login</a></li> 
+                    <li class="nav-item"><a href="/signup" class="nav-link">Signup</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="hero-text">
+            <div class="container">
+                <h1 class="display-4">Share <span>What You Have</span>, Help Those In Need</h1>
+                <p>Join our community platform to reduce waste and support vulnerable groups by sharing food, clothes,
+                    and
+                    shoes.</p>
+                <button class="btn btn-primary btn-lg">Start Sharing</button>
+            </div>
+        </div>
+
+        <div class="scroll-down"><i class="bi bi-arrow-down-circle"></i></div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-5">
+        <div class="container reveal">
+            <h2 class="text-center mb-5 fw-bold">What You Can Share</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card h-100">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80"
+                            alt="">
+                        <div class="p-3">
+                            <h3>Food</h3>
+                            <p>Share surplus food to reduce waste and fight hunger in your community.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card h-100">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80"
+                            alt="">
+                        <div class="p-3">
+                            <h3>Clothes</h3>
+                            <p>Donate clothes you no longer wear to help those who need them.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card h-100">
+                        <img src="https://images.unsplash.com/photo-1542280756-74b2f55e73ab?auto=format&fit=crop&w=600&q=80"
+                            alt="">
+                        <div class="p-3">
+                            <h3>Shoes</h3>
+                            <p>Give your gently used shoes a new life with someone who needs them.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps -->
+    <section id="steps" class="py-5 bg-light">
+        <div class="container reveal">
+            <h2 class="text-center mb-5 fw-bold">How ShareSphere Works</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <i class="bi bi-cloud-upload step-icon"></i>
+                    <h4>1. Post Items</h4>
+                    <p>Donors share items they no longer need with photos and descriptions.</p>
+                </div>
+                <div class="step-card">
+                    <i class="bi bi-search step-icon"></i>
+                    <h4>2. Browse & Claim</h4>
+                    <p>Recipients browse available items and claim what they need.</p>
+                </div>
+                <div class="step-card">
+                    <i class="bi bi-geo-alt step-icon"></i>
+                    <h4>3. Arrange Pickup</h4>
+                    <p>Donors and recipients arrange convenient pickup or drop-off.</p>
+                </div>
+                <div class="step-card">
+                    <i class="bi bi-heart step-icon"></i>
+                    <h4>4. Make Impact</h4>
+                    <p>Reduce waste and help vulnerable communities in your area.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>About ShareSphere</h5>
+                    <p>ShareSphere is a community platform that connects donors with those in need to reduce waste and
+                        support vulnerable groups or refugees.</p>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#steps" class="text-white text-decoration-none">How It Works</a></li>
+                        <li><a href="#footer" class="text-white text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact Information</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt me-2"></i> 123 Community St, City</li>
+                        <li><i class="bi bi-envelope me-2"></i> info@sharesphere.org</li>
+                        <li><i class="bi bi-telephone me-2"></i> (123) 456-7890</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="text-center">
+                <p>&copy; 2025 ShareSphere. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        // Reveal on scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            reveals.forEach(r => observer.observe(r));
+        });
+    </script>
+</body>
+
+</html>
